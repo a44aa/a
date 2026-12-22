@@ -1,0 +1,16 @@
+CACHE MANIFEST
+# GENRAL TV - PS4 Exploit Host (offline cache)
+CACHE:
+../index.html
+../mrps-home.css
+../ui/logo.svg
+../fw13/index.html
+../ui/router.js
+../ui/run.css
+../ui/status.js
+goldhen_2.4b18.12.bin
+index.html
+505/exploit.js
+
+NETWORK:
+*
