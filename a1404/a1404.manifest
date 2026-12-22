@@ -1,0 +1,27 @@
+CACHE MANIFEST
+# MIKHA - PS4 Exploit Host - 14.04 (Afunix) offline cache
+# rev 1
+
+CACHE:
+index.html
+load.html
+load.html?payload=goldhen
+load.html?payload=hen
+load.html?payload=goldhen&log=1
+rpc_worker.js
+js/core.js
+js/mem.js
+js/int64.js
+js/ps4_offsets.js
+js/jb.js
+js/chain_afunix.js
+js/rpc_worker.js
+js/stages/01_fire_bh.js
+js/stages/02_hen_def.js
+bin/goldhen_1404.bin
+bin/hen_1404.bin
+../ui/run.css
+../ui/logo.svg
+
+NETWORK:
+*

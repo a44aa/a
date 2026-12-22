@@ -1,0 +1,367 @@
+/* =========================================================
+   GENRAL TV — PS4 Exploit Host  (home page)
+   Pure CSS background: no external images needed
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    position: relative;
+    min-height: 100vh;
+    background-color: #04070e;
+    background-image:
+        radial-gradient(circle at 12% 0%, rgba(0, 208, 255, 0.20) 0%, rgba(4, 7, 14, 0) 46%),
+        radial-gradient(circle at 92% 100%, rgba(140, 80, 255, 0.22) 0%, rgba(4, 7, 14, 0) 48%),
+        radial-gradient(circle at 50% 40%, rgba(20, 70, 120, 0.22) 0%, rgba(4, 7, 14, 0) 70%);
+    color: #e9f2ff;
+    font-family: Arial, Tahoma, sans-serif;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* subtle tech grid */
+body:before {
+    content: "";
+    position: fixed;
+    top: 0; right: 0; bottom: 0; left: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(120, 200, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(120, 200, 255, 0.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+    z-index: 0;
+}
+
+/* ---------- top bar ---------- */
+
+.topbar {
+    position: relative;
+    z-index: 2;
+    width: 94%;
+    max-width: 1140px;
+    height: 58px;
+    margin: 16px auto 0;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid rgba(70, 190, 255, 0.28);
+    border-radius: 18px;
+    background: rgba(9, 17, 32, 0.86);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55), inset 0 0 22px rgba(20, 90, 150, 0.18);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+}
+
+.brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    margin-left: 12px;
+    box-shadow: 0 0 16px rgba(0, 200, 255, 0.35);
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+    line-height: 1.1;
+}
+
+.brand-name {
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 2.5px;
+    color: #ffffff;
+    direction: ltr;
+}
+
+.brand-sub {
+    margin-top: 3px;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 2.2px;
+    color: #6ea8cf;
+    direction: ltr;
+}
+
+.status-pill {
+    display: flex;
+    align-items: center;
+    padding: 7px 13px;
+    border: 1px solid rgba(48, 240, 200, 0.34);
+    border-radius: 999px;
+    background: rgba(10, 46, 44, 0.45);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.6px;
+    color: #37f0c8;
+    direction: ltr;
+    white-space: nowrap;
+}
+
+.status-pill .dot {
+    width: 8px;
+    height: 8px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: #37f0c8;
+    box-shadow: 0 0 12px #37f0c8;
+    animation: gx-pulse 1.6s infinite;
+}
+
+@keyframes gx-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(1.35); }
+}
+
+/* ---------- hero ---------- */
+
+.home-main {
+    position: relative;
+    z-index: 1;
+    flex: 1 0 auto;
+    width: 100%;
+    padding: 22px 14px 8px;
+    text-align: center;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 5px 15px;
+    border: 1px solid rgba(90, 190, 255, 0.30);
+    border-radius: 999px;
+    background: rgba(18, 52, 92, 0.35);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #7ad4ff;
+    direction: ltr;
+}
+
+.hero-title {
+    margin: 10px 0 2px;
+    font-size: 56px;
+    line-height: 1.1;
+    font-weight: 900;
+    letter-spacing: 6px;
+    color: #ffffff;
+    direction: ltr;
+    text-shadow: 0 0 34px rgba(60, 190, 255, 0.45), 0 6px 20px rgba(0, 0, 0, 0.7);
+}
+
+.hero-title .accent {
+    color: #56e2ff;
+}
+
+.hero-desc {
+    max-width: 640px;
+    margin: 10px auto 0;
+    font-size: 15px;
+    line-height: 1.85;
+    color: #a7bcd4;
+}
+
+.fw-strip {
+    margin: 14px auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.fw-chip {
+    margin: 4px;
+    padding: 5px 12px;
+    border: 1px solid rgba(110, 180, 255, 0.22);
+    border-radius: 10px;
+    background: rgba(12, 26, 48, 0.72);
+    font-size: 12px;
+    font-weight: bold;
+    color: #8fd4ff;
+    direction: ltr;
+}
+
+/* ---------- launch card ---------- */
+
+.launch {
+    display: flex;
+    align-items: center;
+    width: 560px;
+    max-width: 94%;
+    margin: 20px auto 0;
+    padding: 15px 18px;
+    border: 1.5px solid rgba(80, 220, 255, 0.55);
+    border-radius: 22px;
+    background: linear-gradient(135deg, rgba(0, 190, 255, 0.16) 0%, rgba(120, 70, 255, 0.18) 100%);
+    box-shadow: 0 0 34px rgba(0, 190, 255, 0.22), inset 0 0 26px rgba(0, 150, 255, 0.12);
+    text-decoration: none;
+    color: #ffffff;
+    transition: box-shadow 0.25s, border-color 0.25s, transform 0.25s;
+}
+
+.launch:hover {
+    border-color: rgba(120, 235, 255, 0.95);
+    box-shadow: 0 0 46px rgba(0, 200, 255, 0.42), inset 0 0 30px rgba(0, 170, 255, 0.20);
+    transform: translateY(-2px);
+}
+
+.launch-icon {
+    flex: 0 0 auto;
+    width: 52px;
+    height: 52px;
+    margin-left: 14px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #00d4ff 0%, #7b5cff 100%);
+    color: #03101f;
+    font-size: 20px;
+    line-height: 52px;
+    text-align: center;
+    box-shadow: 0 0 22px rgba(0, 200, 255, 0.45);
+}
+
+.launch-body {
+    flex: 1 1 auto;
+    text-align: right;
+    min-width: 0;
+}
+
+.launch-title {
+    display: block;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+}
+
+.launch-sub {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #9fc3e0;
+}
+
+.launch-arrow {
+    flex: 0 0 auto;
+    margin-right: 10px;
+    font-size: 26px;
+    color: #63e0ff;
+    direction: ltr;
+}
+
+/* ---------- feature row ---------- */
+
+.features {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 18px auto 0;
+    width: 100%;
+    max-width: 1000px;
+}
+
+.feat {
+    width: 224px;
+    margin: 5px;
+    padding: 12px 14px;
+    border: 1px solid rgba(70, 140, 200, 0.20);
+    border-radius: 16px;
+    background: rgba(10, 19, 35, 0.74);
+    text-align: right;
+    line-height: 1.5;
+}
+
+.feat-ic {
+    float: right;
+    width: 30px;
+    height: 30px;
+    margin-left: 10px;
+    border-radius: 10px;
+    background: rgba(0, 190, 255, 0.14);
+    border: 1px solid rgba(0, 200, 255, 0.28);
+    text-align: center;
+    line-height: 30px;
+    font-size: 14px;
+}
+
+.feat b {
+    display: block;
+    font-size: 14px;
+    color: #eaf6ff;
+}
+
+.feat small {
+    display: block;
+    font-size: 11px;
+    color: #8fa6bf;
+}
+
+/* ---------- footer ---------- */
+
+.site-footer {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 auto;
+    margin-top: 12px;
+    padding: 13px 14px 16px;
+    border-top: 1px solid rgba(80, 150, 210, 0.12);
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #7f95ae;
+}
+
+.site-footer b {
+    color: #bfe6ff;
+    letter-spacing: 1.5px;
+}
+
+.site-footer .credits {
+    font-size: 10px;
+    color: #5e748c;
+    direction: ltr;
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-height: 620px) {
+    .topbar { height: 50px; margin-top: 10px; }
+    .home-main { padding-top: 10px; }
+    .hero-badge { padding: 3px 12px; }
+    .hero-title { margin-top: 6px; font-size: 38px; letter-spacing: 4px; }
+    .hero-desc { margin-top: 6px; font-size: 13px; line-height: 1.65; }
+    .fw-strip { margin-top: 8px; }
+    .launch { margin-top: 12px; padding: 11px 16px; }
+    .launch-icon { width: 44px; height: 44px; line-height: 44px; font-size: 17px; }
+    .features { margin-top: 10px; }
+    .feat { padding: 8px 12px; }
+    .site-footer { margin-top: 6px; padding: 8px 12px 10px; }
+}
+
+@media (max-width: 700px) {
+    .topbar { height: 52px; padding: 0 12px; }
+    .brand-name { font-size: 15px; letter-spacing: 1.6px; }
+    .brand-sub { font-size: 8px; letter-spacing: 1.4px; }
+    .status-pill { font-size: 9px; padding: 5px 9px; }
+    .hero-title { font-size: 38px; letter-spacing: 3px; }
+    .hero-desc { font-size: 13px; }
+    .launch { padding: 12px; }
+    .launch-icon { width: 44px; height: 44px; line-height: 44px; font-size: 17px; margin-left: 10px; }
+    .launch-title { font-size: 17px; }
+    .launch-sub { font-size: 11px; }
+    .feat { width: 46%; min-width: 150px; }
+}

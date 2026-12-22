@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" manifest="a1404.manifest">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIKHA | PS4 Exploit Host · 14.04</title>
+<link rel="icon" href="../ui/logo.svg">
+<link rel="stylesheet" href="../ui/run.css">
+<style>
+.picker {
+    margin-top: 16px;
+    display: none;
+}
+.picker-title {
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #9ec9ea;
+    margin-bottom: 10px;
+}
+.picker-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.pbtn {
+    display: block;
+    width: 100%;
+    padding: 14px 10px;
+    border: 1px solid rgba(82, 200, 255, 0.45);
+    border-radius: 14px;
+    background: rgba(12, 34, 58, 0.85);
+    color: #eaf5ff;
+    font-family: Arial, Tahoma, sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+.pbtn.primary {
+    border-color: rgba(48, 240, 180, 0.65);
+    background: linear-gradient(135deg, rgba(16, 92, 86, 0.92), rgba(10, 44, 70, 0.92));
+    color: #eafff8;
+    box-shadow: 0 0 26px rgba(40, 235, 178, 0.16);
+}
+.pbtn:focus {
+    outline: 2px solid #38e7aa;
+    outline-offset: 2px;
+}
+.pbtn small {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    font-weight: normal;
+    color: #8fb4d0;
+    letter-spacing: 0;
+}
+.picker-note {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #6f8ea8;
+    line-height: 1.6;
+}
+.loglink {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 11px;
+    color: #5f83a3;
+    text-decoration: underline;
+}
+</style>
+</head>
+<body data-screen="cache">
+
+<header class="topbar">
+  <div class="brand">
+    <img src="../ui/logo.svg" alt="MIKHA">
+    <div class="brand-text">
+      <span class="brand-name">MIKHA</span>
+      <span class="brand-sub">PS4 SMART HOST</span>
+    </div>
+  </div>
+  <div class="status-pill"><span class="dot"></span>14.04</div>
+</header>
+
+<main class="screen-wrap">
+  <section id="status-card" class="status-card">
+    <img src="../ui/logo.svg" class="logo" alt="MIKHA">
+    <div class="mode">MIKHA · 14.04 · AFUNIX</div>
+    <h1 id="friendly-title">جاري تجهيز ملفات الأوفلاين</h1>
+    <p id="friendly-detail">برجاء الانتظار وعدم إغلاق المتصفح.</p>
+    <div class="meter"><div id="cache-fill" class="meter-fill"></div></div>
+    <div id="notice" class="notice">لا تضغط أي زر حتى تظهر رسالة اكتمال العملية</div>
+    <div id="msgs">Starting Cache Installation...</div>
+    <div id="state"></div>
+    <pre id="out"></pre>
+
+    <div id="picker" class="picker">
+      <div class="picker-title">اختر البايلود المطلوب</div>
+      <div class="picker-btns">
+        <button class="pbtn primary" id="btn-goldhen" type="button">تشغيل GoldHEN<small>الاختيار الافتراضي</small></button>
+        <button class="pbtn" id="btn-hen" type="button">تشغيل HEN<small>بديل خفيف</small></button>
+      </div>
+      <div class="picker-note" id="picker-note"></div>
+      <a class="loglink" id="loglink" href="load.html?payload=goldhen&amp;log=1">تشغيل مع عرض السجل (للتشخيص)</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div><b>MIKHA</b> · PS4 Exploit Host · 4.50 – 14.04</div>
+  <div class="credits">Original developers: @_AlAzif · ChendoChap · @Kameleonre_ · SiSTR0 · sleirsgoevy · Znullptr</div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var title = document.getElementById("friendly-title");
+  var detail = document.getElementById("friendly-detail");
+  var card = document.getElementById("status-card");
+  var fill = document.getElementById("cache-fill");
+  var notice = document.getElementById("notice");
+  var msgs = document.getElementById("msgs");
+  var picker = document.getElementById("picker");
+  var pickerNote = document.getElementById("picker-note");
+  var btnGoldhen = document.getElementById("btn-goldhen");
+  var btnHen = document.getElementById("btn-hen");
+  var loglink = document.getElementById("loglink");
+
+  function uaFw() {
+    var m = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
+    if (!m) return null;
+    var minor = parseInt(m[2], 16).toString(16);
+    if (minor.length < 2) minor = "0" + minor;
+    return m[1] + "." + minor;
+  }
+
+  var fw = uaFw();
+  var is1404 = fw === "14.04";
+
+  function show(t, d, mode) {
+    title.textContent = t;
+    detail.textContent = d;
+    card.className = "status-card" + (mode ? " " + mode : "");
+  }
+
+  function cacheUi(pct, text) {
+    show("جاري تجهيز ملفات الأوفلاين", "يتم حفظ الملفات المطلوبة لتشغيل الإصدار 14.04 بدون إنترنت.", "");
+    fill.style.width = (pct ? pct + "%" : "0%");
+    notice.textContent = "لا تضغط أي زر حتى تظهر رسالة اكتمال العملية";
+    msgs.textContent = text || "Starting Cache Installation...";
+    picker.style.display = "none";
+  }
+
+  function showPicker() {
+    picker.style.display = "block";
+    pickerNote.textContent = is1404
+      ? "الإصدار المكتشف: 14.04 — الكاش جاهز ويشتغل بدون إنترنت."
+      : "تنبيه: هذا المسار مخصص لـ 14.04. الإصدار المكتشف: " + (fw || "غير معروف") + " — لو مش 14.04 ارجع للصفحة الرئيسية.";
+    if (is1404) {
+      show("الكاش جاهز — اختر البايلود", "اضغط GoldHEN للتشغيل، أو HEN للبديل الخفيف.", "success");
+      fill.style.width = "100%";
+      notice.textContent = "بعد التشغيل لا تغلق المتصفح حتى تظهر رسالة النجاح";
+    } else {
+      show("إصدار غير متوقع", "هذا المسار الخاص بـ 14.04 فقط. ارجع للصفحة الرئيسية.", "failure");
+    }
+    try { btnGoldhen.focus(); } catch (e) {}
+  }
+
+  function go(payload) {
+    location.replace("load.html?payload=" + payload);
+  }
+
+  btnGoldhen.onclick = function () { go("goldhen"); };
+  btnHen.onclick = function () { go("hen"); };
+  loglink.onclick = function () {
+    location.replace("load.html?payload=goldhen&log=1");
+    return false;
+  };
+
+  function cacheDone() {
+    show("تم حفظ ملفات الأوفلاين بنجاح", "جاري إعادة تحميل الصفحة لتشغيل المسار من الكاش...", "success");
+    fill.style.width = "100%";
+    notice.textContent = "مفيش حاجة تعملها، الصفحة هتفتح لوحدها خلال ثواني";
+    msgs.textContent = "Cache Installed Successfully ✔";
+    setTimeout(function () { location.reload(); }, 2500);
+  }
+
+  var ac = window.applicationCache;
+
+  if (!ac) {
+    /* Browser without AppCache (desktop testing): go straight to the picker. */
+    msgs.textContent = "offline caching not supported";
+    showPicker();
+    return;
+  }
+
+  ac.addEventListener("downloading", function () {
+    cacheUi(0, "Installing Offline Cache: 0%");
+  }, false);
+
+  ac.addEventListener("progress", function (e) {
+    if (e && e.total) {
+      var pct = Math.round(e.loaded / e.total * 100);
+      cacheUi(pct, "Installing Offline Cache: " + pct + "%");
+    }
+  }, false);
+
+  ac.addEventListener("cached", function () {
+    cacheDone();
+  }, false);
+
+  ac.addEventListener("noupdate", function () {
+    showPicker();
+  }, false);
+
+  ac.addEventListener("updateready", function () {
+    try { ac.swapCache(); } catch (e) {}
+    cacheDone();
+  }, false);
+
+  ac.addEventListener("error", function () {
+    if (ac.status === ac.IDLE || !ac.status) {
+      showPicker();
+    } else {
+      show("تعذر حفظ ملفات الأوفلاين", "اتأكد إن الإنترنت شغال، امسح بيانات المتصفح ثم افتح الصفحة تاني.", "failure");
+      fill.style.width = "0%";
+    }
+  }, false);
+
+  if (ac.status === ac.UPDATEREADY) {
+    try { ac.swapCache(); } catch (e) {}
+    cacheDone();
+  } else if (ac.status === ac.IDLE) {
+    showPicker();
+  } else if (ac.status === ac.DOWNLOADING || ac.status === ac.CHECKING) {
+    cacheUi(0, "Installing Offline Cache...");
+  } else {
+    /* UNCACHED (0) or OBSOLETE (5): the manifest download starts now. */
+    cacheUi(0, "Installing Offline Cache: 0%");
+  }
+})();
+</script>
+</body>
+</html>
